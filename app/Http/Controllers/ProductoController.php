@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Producto;
 use App\Models\Proveedore;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use App\Http\Requests\ProductoRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\ProductoRequest;
 use Illuminate\View\View;
 
 class ProductoController extends Controller
@@ -30,19 +31,26 @@ class ProductoController extends Controller
     {
         $producto = new Producto();
         $proveedores = Proveedore::all();
+
         return view('producto.create', compact('producto', 'proveedores'));
     }
-
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(ProductoRequest $request): RedirectResponse
     {
-        Producto::create($request->validated());
+        $validated = $request->validated();
 
-        return Redirect::route('productos.index')
-            ->with('success', 'Producto created successfully.');
+        // Manejo de imagen
+        if ($request->hasFile('imagen')) {
+            $validated['imagen'] = $request->file('imagen')->store('productos', 'public');
+        }
+
+        Producto::create($validated);
+
+        return Redirect::route('catalogo.index') // si usas admin/catalogo
+            ->with('success', 'Producto creado correctamente.');
     }
 
     /**
@@ -50,7 +58,7 @@ class ProductoController extends Controller
      */
     public function show($id): View
     {
-        $producto = Producto::find($id);
+        $producto = Producto::findOrFail($id);
 
         return view('producto.show', compact('producto'));
     }
@@ -60,8 +68,9 @@ class ProductoController extends Controller
      */
     public function edit($id): View
     {
-        $producto = Producto::find($id);
+        $producto = Producto::findOrFail($id);
         $proveedores = Proveedore::all();
+
         return view('producto.edit', compact('producto', 'proveedores'));
     }
 
@@ -70,17 +79,37 @@ class ProductoController extends Controller
      */
     public function update(ProductoRequest $request, Producto $producto): RedirectResponse
     {
-        $producto->update($request->validated());
+        $validated = $request->validated();
 
-        return Redirect::route('productos.index')
-            ->with('success', 'Producto updated successfully');
+        // Si se sube una nueva imagen, eliminar la anterior y guardar la nueva
+        if ($request->hasFile('imagen')) {
+            if ($producto->imagen && Storage::disk('public')->exists($producto->imagen)) {
+                Storage::disk('public')->delete($producto->imagen);
+            }
+
+            $validated['imagen'] = $request->file('imagen')->store('productos', 'public');
+        }
+
+        $producto->update($validated);
+
+        return Redirect::route('catalogo.index') // si cambiaste las rutas a admin/catalogo
+            ->with('success', 'Producto actualizado correctamente.');
     }
 
+    /**
+     * Remove the specified resource from storage.
+     */
     public function destroy($id): RedirectResponse
     {
-        Producto::find($id)->delete();
+        $producto = Producto::findOrFail($id);
 
-        return Redirect::route('productos.index')
-            ->with('success', 'Producto deleted successfully');
+        if ($producto->imagen && Storage::disk('public')->exists($producto->imagen)) {
+            Storage::disk('public')->delete($producto->imagen);
+        }
+
+        $producto->delete();
+
+        return Redirect::route('catalogo.index')
+            ->with('success', 'Producto eliminado correctamente.');
     }
 }

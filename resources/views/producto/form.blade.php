@@ -9,9 +9,9 @@
         </div>
 
         <div class="form-group mb-2 mb20">
-            <label for="descripcion" class="form-label">{{ __('Descripcion') }}</label>
+            <label for="descripcion" class="form-label">{{ __('Descripción') }}</label>
             <input type="text" name="descripcion" class="form-control @error('descripcion') is-invalid @enderror"
-                value="{{ old('descripcion', $producto?->descripcion) }}" id="descripcion" placeholder="Descripcion">
+                value="{{ old('descripcion', $producto?->descripcion) }}" id="descripcion" placeholder="Descripción">
             {!! $errors->first('descripcion', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
         </div>
 
@@ -22,13 +22,27 @@
             {!! $errors->first('precio', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
         </div>
 
+        {{-- Campo de imagen --}}
+        <div class="form-group mb-2 mb20">
+            <label for="imagen" class="form-label">{{ __('Imagen') }}</label>
+            <input type="file" name="imagen" id="imagen" class="form-control @error('imagen') is-invalid @enderror" accept="image/*">
+            {!! $errors->first('imagen', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+
+            @if(isset($producto) && $producto->imagen)
+                <div class="mt-2">
+                    <p class="mb-1">Imagen actual:</p>
+                    <img src="{{ asset('storage/' . $producto->imagen) }}" alt="Imagen del producto" width="150">
+                </div>
+            @endif
+        </div>
+
         <div class="form-group mb-2 mb20">
             <label for="proveedor_id">Proveedor</label>
             <select name="proveedor_id" id="proveedor_id" class="form-control" required>
                 <option value="">Seleccione un proveedor</option>
                 @foreach($proveedores as $proveedor)
                     <option value="{{ $proveedor->id }}" {{ (isset($producto) && $producto->proveedor_id == $proveedor->id) ? 'selected' : '' }}>
-                        {{ $proveedor->nombre }} <!-- Cambia 'nombre' por el campo real del proveedor -->
+                        {{ $proveedor->nombre }}
                     </option>
                 @endforeach
             </select>
@@ -40,6 +54,6 @@
     </div>
 
     <div class="col-md-12 mt20 mt-2">
-        <button type="submit" class="btn btn-primary">{{ __('Submit') }}</button>
+        <button type="submit" class="btn btn-primary">{{ __('Guardar cambios') }}</button>
     </div>
 </div>

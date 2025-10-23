@@ -22,10 +22,11 @@ class ProductoRequest extends FormRequest
     public function rules(): array
     {
         return [
-			'nombre' => 'required|string',
-			'descripcion' => 'string',
-			'precio' => 'required',
-			'proveedor_id' => 'required',
+            'nombre' => 'required|string|max:50',
+            'descripcion' => 'nullable|string|max:50',
+            'precio' => 'required|numeric',
+            'proveedor_id' => 'required|exists:proveedores,id',
+            'imagen' => 'nullable|image|max:2048', 
         ];
     }
 }

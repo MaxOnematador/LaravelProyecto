@@ -1,5 +1,5 @@
 @extends('layouts.app')
-
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 @section('template_title')
     {{ $proveedore->name ?? __('Show') . " " . __('Proveedore') }}
 @endsection
@@ -11,7 +11,7 @@
                 <div class="card">
                     <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
                         <div class="float-left">
-                            <span class="card-title">{{ __('Show') }} Proveedore</span>
+                            <span class="card-title"></span>
                         </div>
                         <div class="float-right">
                             <a class="btn btn-primary btn-sm" href="{{ route('proveedores.index') }}"> {{ __('Back') }}</a>

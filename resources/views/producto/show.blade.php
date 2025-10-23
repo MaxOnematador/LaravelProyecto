@@ -1,7 +1,7 @@
 @extends('layouts.app')
-
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 @section('template_title')
-    {{ $producto->name ?? __('Show') . " " . __('Producto') }}
+    {{ $producto->nombre ?? __('Mostrar Producto') }}
 @endsection
 
 @section('content')
@@ -11,36 +11,42 @@
                 <div class="card">
                     <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
                         <div class="float-left">
-                            <span class="card-title">{{ __('Show') }} Producto</span>
+                            <span class="card-title">{{ __('Detalles del Producto') }}</span>
                         </div>
                         <div class="float-right">
-                            <a class="btn btn-primary btn-sm" href="{{ route('productos.index') }}"> {{ __('Back') }}</a>
+                            <a class="btn btn-primary btn-sm" href="{{ route('catalogo.index') }}"> {{ __('Volver') }}</a>
                         </div>
                     </div>
 
                     <div class="card-body bg-white">
-                        
-                                <div class="form-group mb-2 mb20">
-                                    <strong>Nombre:</strong>
-                                    {{ $producto->nombre }}
-                                </div>
-                                <div class="form-group mb-2 mb20">
-                                    <strong>Descripcion:</strong>
-                                    {{ $producto->descripcion }}
-                                </div>
-                                <div class="form-group mb-2 mb20">
-                                    <strong>Cantidad:</strong>
-                                    {{ $producto->cantidad }}
-                                </div>
-                                <div class="form-group mb-2 mb20">
-                                    <strong>Precio:</strong>
-                                    {{ $producto->precio }}
-                                </div>
-                                <div class="form-group mb-2 mb20">
-                                    <strong>Proveedor Id:</strong>
-                                    {{ $producto->proveedor_id }}
-                                </div>
+                        <div class="form-group mb-2 mb20">
+                            <strong>Nombre:</strong>
+                            {{ $producto->nombre }}
+                        </div>
 
+                        <div class="form-group mb-2 mb20">
+                            <strong>Descripción:</strong>
+                            {{ $producto->descripcion }}
+                        </div>
+
+                        <div class="form-group mb-2 mb20">
+                            <strong>Precio:</strong>
+                            ${{ number_format($producto->precio, 2) }}
+                        </div>
+
+                        <div class="form-group mb-2 mb20">
+                            <strong>Proveedor:</strong>
+                            {{ $producto->proveedor->nombre ?? 'Sin proveedor' }}
+                        </div>
+
+                        <div class="form-group mb-2 mb20">
+                            <strong>Imagen:</strong><br>
+                            @if ($producto->imagen)
+                                <img src="{{ asset('storage/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" width="200" class="mt-2 rounded">
+                            @else
+                                <span class="text-muted">No hay imagen disponible</span>
+                            @endif
+                        </div>
                     </div>
                 </div>
             </div>

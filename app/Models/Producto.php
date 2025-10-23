@@ -31,7 +31,7 @@ class Producto extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['nombre', 'descripcion', 'cantidad', 'precio', 'proveedor_id'];
+    protected $fillable = ['nombre', 'descripcion', 'cantidad', 'precio', 'proveedor_id','imagen'];
 
 
     /**
