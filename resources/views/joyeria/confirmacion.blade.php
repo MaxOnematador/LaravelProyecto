@@ -6,7 +6,6 @@
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 
-@section('content')
 <div class="container py-5 text-center">
     <h1 class="mb-4 text-success">¡Pedido confirmado!</h1>
 
@@ -30,6 +29,11 @@
                     <strong>${{ number_format($pedido['total'], 2) }}</strong>
                 </li>
             </ul>
+
+            <!-- Botón para generar factura PDF -->
+            <a href="{{ route('pedido.factura', $compra->id) }}" class="btn btn-success">
+                <i class="bi bi-file-earmark-pdf-fill me-1"></i> Descargar Factura PDF
+            </a>
         </div>
     </div>
 

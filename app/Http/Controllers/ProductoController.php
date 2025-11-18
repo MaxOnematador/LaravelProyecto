@@ -77,24 +77,26 @@ class ProductoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(ProductoRequest $request, Producto $producto): RedirectResponse
-    {
-        $validated = $request->validated();
+    public function update(ProductoRequest $request, $id): RedirectResponse
+{
+    $producto = Producto::findOrFail($id);
 
-        // Si se sube una nueva imagen, eliminar la anterior y guardar la nueva
-        if ($request->hasFile('imagen')) {
-            if ($producto->imagen && Storage::disk('public')->exists($producto->imagen)) {
-                Storage::disk('public')->delete($producto->imagen);
-            }
+    $validated = $request->validated();
 
-            $validated['imagen'] = $request->file('imagen')->store('productos', 'public');
+    if ($request->hasFile('imagen')) {
+        if ($producto->imagen && Storage::disk('public')->exists($producto->imagen)) {
+            Storage::disk('public')->delete($producto->imagen);
         }
 
-        $producto->update($validated);
-
-        return Redirect::route('catalogo.index') // si cambiaste las rutas a admin/catalogo
-            ->with('success', 'Producto actualizado correctamente.');
+        $validated['imagen'] = $request->file('imagen')->store('productos', 'public');
     }
+
+    $producto->update($validated);
+
+    return Redirect::route('catalogo.index')
+        ->with('success', 'Producto actualizado correctamente.');
+}
+
 
     /**
      * Remove the specified resource from storage.

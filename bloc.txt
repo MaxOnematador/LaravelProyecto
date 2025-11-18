@@ -1,0 +1,10 @@
+
+enlace de storage
+
+-> rmdir public\storage
+-> php artisan storage:link
+
+mandamos los archivos de storage/app/public/banners a public/storage/banners para que sean leidos
+
+
+composer require barryvdh/laravel-dompdf

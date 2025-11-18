@@ -27,4 +27,14 @@ class JoyeriaController extends Controller
         // Retorna la vista joyeria/index.blade.php con los banners
         return view('joyeria.index', compact('banners', 'piezas', 'sobre'));
     }
+
+    // Página principal móvil
+    public function indexMovil()
+    {
+        $banners = Banner::all();
+        $piezas = PiezaDestacada::all();
+        $sobre = SobreNosotros::first(); 
+
+        return view('joyeria.views-movil.index', compact('banners', 'piezas', 'sobre'));
+    }
 }

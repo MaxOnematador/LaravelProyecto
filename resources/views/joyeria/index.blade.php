@@ -8,11 +8,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- Google Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 
     <div class="container-fluid p-0">
+
         <!-- Hero Section -->
         <section class="py-5 text-white" style="background-color: var(--color-dark);">
             <div class="container">
@@ -34,16 +33,15 @@
             </div>
         </section>
 
-        <section class="py-5">
+        <!-- Piezas Destacadas -->
+        <section class="py-5 bg-light">
             <div class="container">
                 <h2 class="text-center mb-4 display-5 fw-bold">Piezas Destacadas</h2>
                 <div class="row g-4">
-
                     @foreach($piezas as $pieza)
                         <div class="col-md-4 d-flex">
                             <div class="card shadow text-white flex-fill h-100" style="background-color: var(--color-rose);">
-                                <img src="{{ asset('storage/' . $pieza->imagen) }}" class="card-img-top fixed-img"
-                                    alt="{{ $pieza->titulo }}">
+                                <img src="{{ asset('storage/' . $pieza->imagen) }}" class="card-img-top fixed-img" alt="{{ $pieza->titulo }}">
                                 <div class="card-body d-flex flex-column">
                                     <h5 class="card-title">{{ $pieza->titulo }}</h5>
                                     @if($pieza->descripcion)
@@ -56,22 +54,18 @@
                             </div>
                         </div>
                     @endforeach
-
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
+        <!-- Sobre Nosotros -->
         <section id="sobre-nosotros" class="py-5" style="background-color: var(--color-beige); color: var(--color-dark);">
             <div class="container">
                 <div class="row align-items-center g-4">
-
                     <div class="col-lg-6">
                         <h2>{{ $sobre->titulo ?? 'Sobre Nosotros' }}</h2>
-                        <p>{{ $sobre->descripcion ?? 'Somos una joyería familiar con tradición y pasión por las piezas únicas.' }}
-                        </p>
+                        <p>{{ $sobre->descripcion ?? 'Somos una joyería familiar con tradición y pasión por las piezas únicas.' }}</p>
                     </div>
-
                     <div class="col-lg-6 text-center">
                         @if(!empty($sobre?->imagen))
                             <img src="{{ asset('storage/' . $sobre->imagen) }}" alt="{{ $sobre->titulo ?? 'Sobre Nosotros' }}"
@@ -81,15 +75,11 @@
                                 class="img-fluid rounded shadow">
                         @endif
                     </div>
-
                 </div>
             </div>
         </section>
 
-
-
-
-        <!-- Gallery Section -->
+        <!-- Galería -->
         <section class="py-5">
             <div class="container">
                 <h2 class="text-center mb-4 display-5 fw-bold">Galería</h2>

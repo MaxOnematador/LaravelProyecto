@@ -10,7 +10,7 @@
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
-    <!-- Fonts -->
+    <!-- Fonts & Icons -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
@@ -28,58 +28,66 @@
                 </a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="collapse navbar-collapse justify-content-between" id="navbarSupportedContent">
-                    <!-- Left Side -->
-                    <ul class="navbar-nav me-auto fw-semibold">
-                        <!-- Admin CRUDs -->
-                        @auth
-                            <li class="nav-item"><a class="nav-link text-dark" href="{{ route('proveedores.index') }}">Proveedores</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" href="{{ route('catalogo.index') }}">Admin Productos</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" href="{{ route('inventarios.index') }}">Inventarios</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" href="{{ route('banners.index') }}">Banners</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" href="{{ route('pieza-destacadas.index') }}">Piezas Destacadas</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" href="{{ route('sobre.edit') }}">Sobre Nosotros</a></li>
-                        @endauth
 
-                        <li class="nav-item"><a class="nav-link text-dark" href="{{ route('tienda.productos') }}">Productos</a></li>
+                    <!-- Left Side: Productos y Admin -->
+                    <ul class="navbar-nav me-auto fw-semibold">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="{{ route('tienda.productos') }}">Productos</a>
+                        </li>
+
+                        @auth
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark fw-semibold" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Administración
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                    <li><a class="dropdown-item" href="{{ route('proveedores.index') }}">Proveedores</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('catalogo.index') }}">Admin Productos</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('inventarios.index') }}">Inventarios</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('banners.index') }}">Banners</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('pieza-destacadas.index') }}">Piezas Destacadas</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('sobre.edit') }}">Sobre Nosotros</a></li>
+                                </ul>
+                            </li>
+                        @endauth
                     </ul>
 
-                    <!-- Right Side -->
+                    <!-- Right Side: Usuario / Carrito -->
                     <ul class="navbar-nav ms-auto align-items-center">
 
-                        <!-- Hola / Login -->
+                        <!-- Login / Usuario -->
                         @guest
                             <li class="nav-item d-flex align-items-center border-end pe-3 me-3">
                                 <span class="text-secondary me-1">Hola,</span>
                                 <a class="fw-bold text-dark text-decoration-none" href="{{ route('login') }}">Inicia sesión</a>
                             </li>
                         @else
-                            <li class="nav-item d-flex align-items-center border-end pe-3 me-3">
-                                <span class="text-secondary me-1">Hola,</span>
-
-                                <a class="fw-bold text-dark text-decoration-none" href="#"
-                                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            <li class="nav-item dropdown d-flex align-items-center border-end pe-3 me-3">
+                                <a class="fw-bold text-dark text-decoration-none dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     {{ Auth::user()->name }}
                                 </a>
-
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                    @csrf
-                                </form>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('compras.index') }}">Mis Compras</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#"
+                                           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                            Cerrar sesión
+                                        </a>
+                                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                            @csrf
+                                        </form>
+                                    </li>
+                                </ul>
                             </li>
                         @endguest
-
-                        <!-- Mis compras -->
-                        <li class="nav-item border-end pe-3 me-3">
-                            <a class="nav-link fw-semibold d-flex align-items-center text-dark" href="{{ route('compras.index') }}">
-                                <i class="bi bi-bag-heart me-1 fs-5 text-secondary"></i>
-                                Mis compras
-                            </a>
-                        </li>
 
                         <!-- Carrito -->
                         <li class="nav-item position-relative">
